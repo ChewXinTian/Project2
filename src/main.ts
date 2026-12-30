@@ -27,4 +27,4 @@ async function bootstrap() {
 // Closes the bootstrap function
 }
 // Executes the bootstrap function to start the application
-bootstrap();
+await bootstrap();
