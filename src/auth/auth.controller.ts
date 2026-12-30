@@ -4,12 +4,21 @@ import { Body, Controller, Get, HttpCode, Post, Req, UseGuards } from '@nestjs/c
 import { AuthService } from './auth.service.js';
 // Imports JwtAuthGuard to protect endpoints with JWT authentication (using .js for ESM)
 import { JwtAuthGuard } from './jwt-auth.guard.js';
+// Imports validation decorators from class-validator for DTO property checks
+import { IsEmail, IsString, MinLength } from 'class-validator';
 
 // Defines a simple DTO shape for incoming email and password request bodies
 class AuthCredentialsDto {
+// Validates that the email property is a properly formatted email address
+   @IsEmail() 
   // User's email address
   email: string;
   // User's plain-text password
+
+  // Validates that the password property is a string
+  @IsString()
+  // Validates that the password is at least 8 characters long
+  @MinLength(8)
   password: string;
 // Closes AuthCredentialsDto
 }
@@ -67,3 +76,4 @@ export class AuthController {
   }
 // Closes the AuthController class
 }
+
